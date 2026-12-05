@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<title>100 Avatars Anime — Atelier Couture</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css" onerror="this.remove()">
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css" onerror="this.remove()">
+<style>
+:root {
+  --noir:#0a0a0a; --ivoire:#f4ecd8; --rouge:#b81d24; --argent:#c8c8d0; --or:#d4af37;
+}
+html[data-theme="light"]{--bg:var(--ivoire);--fg:var(--noir);--accent:var(--rouge);--soft:#fff;--border:var(--noir);--muted:#555;}
+html[data-theme="dark"]{--bg:var(--noir);--fg:var(--ivoire);--accent:var(--rouge);--soft:#1a1a1a;--border:var(--argent);--muted:#999;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:var(--site-font,"Brush Script MT","Lucida Handwriting",cursive);
+  min-height:100vh;
+  transition:background .4s,color .4s;
+  background-image:
+    repeating-linear-gradient(45deg,transparent 0 38px,rgba(184,29,36,.04) 38px 39px),
+    repeating-linear-gradient(-45deg,transparent 0 38px,rgba(200,200,208,.03) 38px 39px);
+}
+.social-menu{display:flex;justify-content:center;padding:8px 0;background:var(--soft);border-bottom:1px solid var(--border);}
+.social-menu ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap;justify-content:center;}
+.social-menu a{color:var(--fg);text-decoration:none;padding:4px 12px;border:1px solid var(--border);border-radius:14px;font-size:14px;transition:.25s;}
+.social-menu a:hover{background:var(--accent);color:var(--ivoire);border-color:var(--accent);}
+.atelier-tools{display:flex !important;justify-content:center;gap:14px;padding:12px;background:var(--soft);border-bottom:2px double var(--accent);flex-wrap:wrap;width:100%;clear:both;position:relative;z-index:5;}
+.atelier-tools button{
+  background:linear-gradient(135deg,var(--noir),var(--accent) 50%,var(--argent));
+  color:var(--ivoire); border:1px solid var(--argent);
+  padding:8px 18px; font-family:inherit; font-size:15px;
+  cursor:pointer; letter-spacing:1px; border-radius:4px;
+  transition:transform .2s,box-shadow .2s;
+}
+.atelier-tools button:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(184,29,36,.5);}
+.ext-menu-host{display:block;width:100%;}
+.ext-menu-host:empty{display:none;}
+.menu{width:100% !important;position:relative !important;}
+#btn-music{
+  background:linear-gradient(90deg,#b81d24,#d4af37,#c8c8d0,#0a0a0a,#b81d24);
+  background-size:300% 100%; animation:shimmer 6s linear infinite;
+}
+@keyframes shimmer{to{background-position:300% 0;}}
+
+.hero{text-align:center;padding:60px 20px 40px;position:relative;overflow:hidden;animation:fadein .8s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:none;}}
+.hero h1{font-size:clamp(40px,7vw,84px);letter-spacing:4px;color:var(--accent);text-shadow:2px 2px 0 var(--fg);margin-bottom:12px;}
+.hero .baseline{font-size:18px;letter-spacing:6px;text-transform:uppercase;color:var(--argent);font-family:Georgia,serif;}
+.hero::before,.hero::after{content:"";position:absolute;top:50%;width:18%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.hero::before{left:0;} .hero::after{right:0;}
+
+.intro{
+  max-width:780px;margin:20px auto 50px;padding:25px 35px;
+  background:var(--soft);border-left:4px solid var(--accent);border-right:4px solid var(--accent);
+  font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.7;position:relative;
+}
+.intro::before{content:"✂";position:absolute;top:-16px;left:30px;font-size:28px;color:var(--accent);background:var(--bg);padding:0 8px;}
+
+.galleries{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;
+  max-width:1100px;margin:0 auto 60px;padding:0 30px;
+}
+.gal-card{
+  background:var(--soft);border:2px solid var(--border);padding:30px 20px;
+  text-align:center;text-decoration:none;color:var(--fg);position:relative;
+  transition:transform .35s,box-shadow .35s;
+}
+.gal-card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 14px 30px rgba(0,0,0,.5);}
+.gal-card .shape{width:160px;height:160px;margin:0 auto 18px;background:var(--accent);display:grid;place-items:center;overflow:hidden;}
+.gal-card.c1 .shape{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.gal-card.c2 .shape{clip-path:circle(50% at 50% 50%);}
+.gal-card .shape img{width:90%;height:90%;object-fit:contain;image-rendering:pixelated;}
+.gal-card h2{font-size:30px;color:var(--accent);margin-bottom:8px;letter-spacing:2px;}
+.gal-card p{font-family:Georgia,serif;font-size:14px;color:var(--fg);}
+
+footer{text-align:center;padding:30px;font-family:Georgia,serif;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:30px;}
+footer .ruban{font-size:18px;color:var(--accent);margin-bottom:6px;}
+</style>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" onerror="this.remove()"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer onerror="this.remove()"></script>
+</head>
+<body>
+
+<nav class="social-menu" aria-label="Réseaux sociaux">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+
+<header class="ext-menu-host" aria-label="Menu site Pascal"></header>
+
+<div class="atelier-tools" role="toolbar" aria-label="Barre d'outils">
+  <button id="btn-music" type="button" title="Ouvrir le lecteur musical">🎵 Musique</button>
+  <button id="btn-font" type="button" title="Changer la police">✒️ Police</button>
+  <button id="btn-home" type="button" title="Retour à l'accueil">⌂ Accueil</button>
+  <button id="btn-theme" type="button" title="Basculer clair/sombre">◐ Mode</button>
+</div>
+
+<section class="hero">
+  <h1>100 Avatars Anime</h1>
+  <div class="baseline">— Atelier de Couture Numérique —</div>
+</section>
+
+<article class="intro">
+  <p>Bienvenue dans la collection des <strong>100 avatars anime</strong>. Une garde-robe pixellisée taillée sur mesure : silhouettes en mouvement, traits cousus main, animations brodées image par image.</p>
+  <p style="margin-top:12px;">Chaque vignette est un patron à essayer. Cliquez sur une image pour la voir en taille réelle. Utilisez la barre d'outils ci-dessus pour ajuster police, thème et bande sonore.</p>
+</article>
+
+<section class="galleries">
+  <a class="gal-card c1" href="galerie-1.html">
+    <div class="shape"><img src="01.png" alt="Aperçu galerie 1" loading="lazy"></div>
+    <h2>Galerie I</h2>
+    <p>Avatars 01 à 50<br>premières mailles, fixes &amp; animés</p>
+  </a>
+  <a class="gal-card c2" href="galerie-2.html">
+    <div class="shape"><img src="51.gif" alt="Aperçu galerie 2" loading="lazy"></div>
+    <h2>Galerie II</h2>
+    <p>Avatars 51 à 100<br>finitions animées, point par point</p>
+  </a>
+</section>
+
+<footer>
+  <div class="ruban">━━━━━━━━━━ ✂ ━━━━━━━━━━</div>
+  <div>Collection 100 Avatars Anime · Atelier Pascal Delfosse</div>
+</footer>
+
+<script>
+// Thème
+(function(){
+  const saved=localStorage.getItem('site-theme');
+  if(saved) document.documentElement.dataset.theme=saved;
+  document.getElementById('btn-theme').addEventListener('click',()=>{
+    const cur=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=cur;
+    localStorage.setItem('site-theme',cur);
+  });
+})();
+// Police
+(function(){
+  const fonts=[
+    '"Brush Script MT","Lucida Handwriting",cursive',
+    'Georgia,"Times New Roman",serif',
+    '"Courier New",Courier,monospace',
+    '"Helvetica Neue",Helvetica,Arial,sans-serif',
+    'Verdana,Geneva,sans-serif'
+  ];
+  let idx=parseInt(localStorage.getItem('site-font-idx')||'0',10);
+  function apply(i){document.documentElement.style.setProperty('--site-font',fonts[i]);}
+  apply(idx);
+  document.getElementById('btn-font').addEventListener('click',()=>{
+    idx=(idx+1)%fonts.length;
+    localStorage.setItem('site-font-idx',idx);
+    apply(idx);
+  });
+})();
+// Accueil
+document.getElementById('btn-home').addEventListener('click',()=>{location.href='index.html';});
+// Musique popup
+(function(){
+  let w=null;
+  document.getElementById('btn-music').addEventListener('click',()=>{
+    if(w&&!w.closed){w.focus();return;}
+    w=window.open('musique.html','lecteurMusique',
+      'width=480,height=540,resizable=yes,scrollbars=yes,toolbar=no,menubar=no,location=no,status=no');
+  });
+})();
+</script>
+</body>
+</html>

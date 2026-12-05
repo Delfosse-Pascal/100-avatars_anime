@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Add-Type -AssemblyName System.Drawing; $dir='F:\\\\Public_Folder\\\\100-avatars_anime'; Get-ChildItem $dir -File | Where-Object {$_.Extension -match '\\\\.\\(png|gif|jpg|jpeg\\)$'} | ForEach-Object { try { $img=[System.Drawing.Image]::FromFile\\($_.FullName\\); \"$\\($_.Name\\)|$\\($_.Length\\)|$\\($img.Width\\)x$\\($img.Height\\)\"; $img.Dispose\\(\\) } catch { \"$\\($_.Name\\)|$\\($_.Length\\)|?\" } } | Out-File -Encoding utf8 \"F:\\\\Public_Folder\\\\100-avatars_anime\\\\_meta.txt\"; Get-Content \"F:\\\\Public_Folder\\\\100-avatars_anime\\\\_meta.txt\" -TotalCount 5)",
+      "PowerShell($lines = Get-Content \"F:\\\\Public_Folder\\\\100-avatars_anime\\\\_meta.txt\"; $entries = $lines | ForEach-Object { $p = $_ -split '\\\\|'; [PSCustomObject]@{ Name=$p[0]; Size=[int]$p[1]; Dims=$p[2]; Num=[int]\\([regex]::Match\\($p[0],'^\\\\d+'\\).Value\\) } } | Sort-Object Num; $page1 = $entries | Where-Object { $_.Num -le 50 }; $page2 = $entries | Where-Object { $_.Num -gt 50 }; \"PAGE1_COUNT=$\\($page1.Count\\) PAGE2_COUNT=$\\($page2.Count\\)\"; $page1 | ForEach-Object { \"{`\"n`\":`\"$\\($_.Name\\)`\",`\"s`\":$\\($_.Size\\),`\"d`\":`\"$\\($_.Dims\\)`\"},\" } | Out-File -Encoding utf8 \"F:\\\\Public_Folder\\\\100-avatars_anime\\\\_p1.txt\"; $page2 | ForEach-Object { \"{`\"n`\":`\"$\\($_.Name\\)`\",`\"s`\":$\\($_.Size\\),`\"d`\":`\"$\\($_.Dims\\)`\"},\" } | Out-File -Encoding utf8 \"F:\\\\Public_Folder\\\\100-avatars_anime\\\\_p2.txt\"; Get-Content \"F:\\\\Public_Folder\\\\100-avatars_anime\\\\_p1.txt\" -TotalCount 3)",
+      "WebFetch(domain:filedn.eu)"
+    ]
+  }
+}

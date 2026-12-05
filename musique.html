@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Lecteur musical — Atelier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 50%,#2a0a0c 100%);
+  color:#f4ecd8;font-family:Georgia,serif;
+  display:flex;flex-direction:column;gap:10px;padding:14px;
+  background-image:
+    repeating-linear-gradient(45deg,transparent 0 18px,rgba(184,29,36,.06) 18px 19px),
+    linear-gradient(135deg,#0a0a0a,#2a0a0c);
+}
+h1{
+  font-family:"Brush Script MT",cursive;font-size:26px;color:#b81d24;
+  text-shadow:1px 1px 0 #f4ecd8;letter-spacing:2px;text-align:center;
+}
+.ruban{color:#d4af37;font-size:12px;letter-spacing:3px;text-align:center;}
+audio{width:100%;}
+.now{
+  font-size:13px;color:#d4af37;text-align:center;
+  padding:6px;background:rgba(0,0,0,.4);border-radius:4px;
+  border:1px solid #c8c8d0;
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+}
+.controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;}
+.btn{
+  background:linear-gradient(135deg,#0a0a0a,#b81d24,#c8c8d0);
+  color:#f4ecd8;border:1px solid #c8c8d0;padding:5px 12px;
+  cursor:pointer;border-radius:3px;font-family:inherit;font-size:12px;letter-spacing:1px;
+  transition:transform .15s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(184,29,36,.5);}
+.btn.active{background:#b81d24;}
+.playlist{
+  flex:1;overflow-y:auto;background:rgba(0,0,0,.4);
+  border:1px solid #c8c8d0;border-radius:4px;padding:4px;
+  min-height:120px;
+}
+.playlist ol{list-style:none;}
+.playlist li{
+  padding:6px 10px;cursor:pointer;font-size:13px;
+  border-bottom:1px dashed rgba(200,200,208,.2);
+  display:flex;justify-content:space-between;gap:8px;
+  transition:background .15s;
+}
+.playlist li:hover{background:rgba(184,29,36,.25);}
+.playlist li.playing{background:#b81d24;color:#f4ecd8;}
+.playlist li:last-child{border-bottom:none;}
+.playlist .idx{color:#d4af37;font-weight:bold;min-width:22px;}
+.playlist .sz{color:#c8c8d0;font-size:11px;}
+.playlist li.playing .sz, .playlist li.playing .idx{color:#f4ecd8;}
+</style>
+
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+</head>
+<body>
+  <div class="ruban">━━━━━ ♪ ━━━━━</div>
+  <h1>Lecteur Musical</h1>
+  <audio id="player" controls preload="metadata"></audio>
+  <div class="now" id="now">— aucune piste —</div>
+  <div class="controls">
+    <button class="btn" id="prev">⏮ Préc.</button>
+    <button class="btn" id="next">Suiv. ⏭</button>
+    <button class="btn" id="shuffle">🔀 Aléa.</button>
+    <button class="btn" id="loop">🔁 Boucle</button>
+  </div>
+  <div class="playlist"><ol id="list"></ol></div>
+  <div class="ruban">━━━━━ ♪ ━━━━━</div>
+<script>
+const TRACKS = [
+  {n:"Musique (1).mp3", s:757387},
+  {n:"Musique (2).mp3", s:8839903},
+  {n:"Musique (3).mp3", s:8071903},
+  {n:"Musique (4).mp3", s:4505395},
+  {n:"Musique (5).mp3", s:11284941},
+  {n:"Musique (6).mp3", s:2293489},
+  {n:"Musique (7).mp3", s:15317458}
+];
+const fmtSize = b => (b/1048576).toFixed(1)+' Mo';
+const player = document.getElementById('player');
+const now = document.getElementById('now');
+const listEl = document.getElementById('list');
+let cur = parseInt(localStorage.getItem('music-cur')||'0',10);
+let shuffle = localStorage.getItem('music-shuffle')==='1';
+let loopAll = localStorage.getItem('music-loop')!=='0';
+function srcFor(i){return 'musique/'+encodeURIComponent(TRACKS[i].n);}
+function render(){
+  listEl.innerHTML='';
+  TRACKS.forEach((t,i)=>{
+    const li=document.createElement('li');
+    if(i===cur) li.classList.add('playing');
+    li.innerHTML=`<span><span class="idx">${String(i+1).padStart(2,'0')}.</span> ${t.n}</span><span class="sz">${fmtSize(t.s)}</span>`;
+    li.addEventListener('click',()=>{load(i,true);});
+    listEl.appendChild(li);
+  });
+}
+function load(i,play){
+  cur=(i+TRACKS.length)%TRACKS.length;
+  localStorage.setItem('music-cur',cur);
+  player.src=srcFor(cur);
+  now.textContent=TRACKS[cur].n;
+  render();
+  if(play){player.play().catch(()=>{});}
+}
+function nextTrack(){
+  if(shuffle){
+    let n;do{n=Math.floor(Math.random()*TRACKS.length);}while(n===cur&&TRACKS.length>1);
+    load(n,true);
+  }else{
+    load(cur+1,true);
+  }
+}
+document.getElementById('prev').onclick=()=>load(cur-1,true);
+document.getElementById('next').onclick=nextTrack;
+const shufBtn=document.getElementById('shuffle');
+const loopBtn=document.getElementById('loop');
+function refreshToggles(){
+  shufBtn.classList.toggle('active',shuffle);
+  loopBtn.classList.toggle('active',loopAll);
+}
+shufBtn.onclick=()=>{shuffle=!shuffle;localStorage.setItem('music-shuffle',shuffle?'1':'0');refreshToggles();};
+loopBtn.onclick=()=>{loopAll=!loopAll;localStorage.setItem('music-loop',loopAll?'1':'0');refreshToggles();};
+player.addEventListener('ended',()=>{
+  if(loopAll||shuffle){nextTrack();}
+});
+player.addEventListener('timeupdate',()=>{
+  localStorage.setItem('music-time',player.currentTime);
+});
+load(cur,false);
+const savedTime=parseFloat(localStorage.getItem('music-time')||'0');
+if(savedTime>0){player.addEventListener('loadedmetadata',()=>{player.currentTime=savedTime;},{once:true});}
+refreshToggles();
+</script>
+</body>
+</html>
